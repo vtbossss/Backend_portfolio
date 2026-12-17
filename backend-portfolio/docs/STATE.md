@@ -30,7 +30,7 @@ Content (`src/content/`): `products.ts` **empty on purpose**; `now.ts` placehold
 
 ## Waiting on the owner
 
-1. Vercel preset → Next.js (owner says **done**). Watch the preview build for the `redesign` branch (Vercel → Deployments); report success/failure or the preview URL.
+1. Vercel preset → Next.js (owner says **done**). First preview build of `redesign` (commit `87b2db0`) **failed in 2s: project Node.js Version is `20.x`, discontinued.** Owner must set Settings → Build and Deployment → Node.js Version → **26.x**, then Redeploy that deployment. Preview URL pattern: `backend-portfolio-git-redesign-vaibhavs-projects-9b222d7e.vercel.app`. Awaiting the result of the rebuild.
 2. Enable Analytics in the Vercel dashboard (Project → Analytics → Enable).
 3. Review the preview URL on desktop + phone.
 4. Review wording: `content/experience.ts` (5× claim, generic tool paraphrases), About copy (draft), `now.learning` (empty).
