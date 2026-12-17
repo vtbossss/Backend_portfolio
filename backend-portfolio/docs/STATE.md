@@ -10,7 +10,7 @@
 
 - **Project:** vtbossss.com, Vaibhav Tiwari's engineering portfolio and 12-month product studio. Brief: `/plan.md`.
 - **Stack:** Next.js 16 (App Router) · TypeScript strict · Tailwind 4 · static output · Vercel. Analytics via `@vercel/analytics`.
-- **Git:** branch `redesign` (2 commits ahead of `main`: `fe6404a` redesign, `f92e58c` analytics). **Not pushed.** `main` is production (auto-deploys on push). `wip/3d-hero` holds the parked 3D hero.
+- **Git:** branch `redesign` **pushed to origin** by the owner (tracks `origin/redesign`; commits `fe6404a` redesign, `f92e58c` analytics, `87b2db0` state docs; later local commits may be unpushed). `main` is production (auto-deploys on push): untouched. `wip/3d-hero` (local only) holds the parked 3D hero. Push needed credentials fix: owner pushed manually; Claude has no working GitHub auth (no `gh`).
 - **Dev server:** `npm run dev` in `backend-portfolio/` → http://localhost:3000 (may be running from a previous turn; check before starting another).
 - **Health:** `npm run check` (typecheck + lint + build) passes. Axe a11y: 0 violations on all pages, light/dark, desktop/mobile.
 
@@ -30,14 +30,14 @@ Content (`src/content/`): `products.ts` **empty on purpose**; `now.ts` placehold
 
 ## Waiting on the owner
 
-1. In Vercel: set **Framework Preset → Next.js**, clear Output Directory override (was CRA). Confirm Root Directory = `backend-portfolio`. Instructions given in chat. **Status: not yet confirmed done.**
+1. Vercel preset → Next.js (owner says **done**). Watch the preview build for the `redesign` branch (Vercel → Deployments); report success/failure or the preview URL.
 2. Enable Analytics in the Vercel dashboard (Project → Analytics → Enable).
-3. Say "push" so `redesign` is pushed and a Vercel preview is built.
+3. Review the preview URL on desktop + phone.
 4. Review wording: `content/experience.ts` (5× claim, generic tool paraphrases), About copy (draft), `now.learning` (empty).
 
 ## Next steps (in order)
 
-1. Owner confirms Vercel preset → push `redesign` → review preview URL → fix anything.
+1. Review the Vercel preview of `redesign` → fix anything (Claude cannot see Vercel; owner reports build result/URL).
 2. Merge to `main` only on owner approval (that is the production deploy).
 3. When the first product is chosen: add it per `content-guide.md`, set `now.currentProductSlug`.
 4. Later, only with real content: `/writing` (MDX), build-in-public timeline, `/uses`.
