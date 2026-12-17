@@ -19,6 +19,8 @@ Warm ink/paper palette with orange accent and green for live; serif accent word;
 
 Theme toggle (system/light/dark, persisted, no flash); audience strip on home; key facts + theme jump links on `/experience`; "Next" page links; copy-email with confirmation and subject-prefilled mailto; RSS; "Email me / RSS" in the empty state; ≥44px mobile tap targets; mobile menu scroll lock + Esc; print styles; command-menu keywords.
 
+Analytics: `@vercel/analytics` added (Vercel Analytics chosen over Plausible: cookieless, no extra account).
+
 Verified in real Chrome (Playwright + axe-core, run from outside the repo, production build): 0 axe violations (wcag2a/aa, 2.1aa, best-practice) on 6 pages + 404, light and dark, desktop (1280) and mobile (390); 0 console errors; no horizontal overflow; 7 internal link targets OK; Cmd+K search/navigate/Esc; theme persistence across reload; copy-email incl. clipboard contents; print hides header and forces light; mobile menu open/close. Found and fixed: heading order on `/projects`, undersized tap targets, command search missing "experience".
 
 ## Needs the owner
@@ -28,6 +30,7 @@ Verified in real Chrome (Playwright + axe-core, run from outside the repo, produ
 - [ ] **`now.learning`** is empty. Add what you're learning.
 - [ ] **Currently building:** placeholder until the first product is chosen.
 - [ ] Resume: still a Google Drive link. Swap `site.links.resume` for `/resume.pdf` once hosted.
+- [ ] Vercel: enable Analytics (Project → Analytics → Enable) so the installed `@vercel/analytics` starts reporting.
 - [ ] Vercel: switch Framework Preset to Next.js, then check the preview (see `deployment.md`).
 - [ ] Old `README.md` at repo root mentions the live URL; update when `vtbossss.com` is the canonical domain.
 

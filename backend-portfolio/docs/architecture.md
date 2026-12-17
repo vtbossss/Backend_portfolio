@@ -15,7 +15,7 @@ Replaced the previous Create React App + three.js stack. Removed: `react-scripts
 
 ## Runtime dependencies
 
-`next`, `react`, `react-dom`, `geist`. Dev: `typescript`, `eslint`, `eslint-config-next`, `tailwindcss`, `@tailwindcss/postcss`, `postcss`, type packages. Adding another requires a line here saying why.
+`next`, `react`, `react-dom`, `geist`, `@vercel/analytics` (cookieless page-view analytics; one `<Analytics />` in `app/layout.tsx`, inert outside Vercel). Dev: `typescript`, `eslint`, `eslint-config-next`, `tailwindcss`, `@tailwindcss/postcss`, `postcss`, type packages. Adding another requires a line here saying why.
 
 ## Rendering model
 
@@ -45,7 +45,6 @@ Products can live on `*.vtbossss.com` or their own domain. The site only links t
 
 - **`/writing` + case studies:** add `@next/mdx` and `content/writing/*.mdx` with frontmatter. Create the route only with the first real article.
 - **Build-in-public timeline:** use `Product.changelog` and `Product.lessons`; a cross-product timeline page can aggregate them.
-- **Analytics:** none installed. If wanted, Vercel Analytics (one component) or Plausible (one script tag); record the choice here.
 - **Command menu entries for writing:** add articles to `lib/commands.ts` when `/writing` exists.
 - **Product logos / screenshots:** fields exist; add assets under `public/images/products/<slug>/`.
 

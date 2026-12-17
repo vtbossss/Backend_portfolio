@@ -34,7 +34,7 @@ npm run lint        # eslint
 3. **Never expose confidential Target detail.** No internal tool names, URLs, repos, architecture. Keep experience at the level already in `src/content/experience.ts`.
 4. **Stay static.** No database, CMS, auth, admin UI, or API routes. Server-side code only where it clearly pays for itself.
 5. **Server Components by default.** `"use client"` only for real interactivity (today: `layout/nav.tsx`, `layout/command-menu.tsx`, `layout/theme-toggle.tsx`, `ui/spotlight.tsx`, `ui/copy-button.tsx`, `app/error.tsx`).
-6. **No new dependencies** without a reason recorded in `docs/architecture.md`. Currently: `next`, `react`, `react-dom`, `geist`.
+6. **No new dependencies** without a reason recorded in `docs/architecture.md`. Currently: `next`, `react`, `react-dom`, `geist`, `@vercel/analytics`.
 7. **Strict TypeScript.** No `any`, no `@ts-ignore`, no disabled lint rules to get a build through.
 8. **Accessibility is a requirement:** semantic landmarks, one `h1` per page, visible focus, `alt` text, `prefers-reduced-motion` respected.
 9. **Keep docs in sync.** If you change structure, a convention or a content schema, update the relevant `AGENTS.md` and `docs/` file in the same change.

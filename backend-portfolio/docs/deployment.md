@@ -20,6 +20,10 @@ Hosted on Vercel. Primary domain: `vtbossss.com` (configured in Vercel, not in c
 
 If a preview fails with "No Output Directory named build" the preset is still CRA.
 
+## Analytics
+
+`@vercel/analytics` is installed. It only reports from Vercel deployments, and only after you enable it once: Vercel → Project → Analytics → Enable. Data appears there; no env vars, cookies or consent banner needed. To see per-product traffic, filter by path (`/products/<slug>`).
+
 ## Pre-deploy checklist
 
 ```bash
