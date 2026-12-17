@@ -1,6 +1,6 @@
 # Roadmap and session log
 
-Source brief: `../../plan.md` (repo root). Update this file at the end of each session.
+Long-form history. For current state see `STATE.md` (always loaded). Source brief: `../../plan.md`. Update this file at the end of each session.
 
 ## Done (branch `redesign`)
 

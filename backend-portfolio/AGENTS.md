@@ -3,7 +3,7 @@
 Personal engineering portfolio and independent product studio for Vaibhav Tiwari.
 Next.js (App Router) + TypeScript + Tailwind CSS 4. Fully static. Hosted on Vercel.
 
-Read this file first, then the `AGENTS.md` in whichever directory you are editing.
+Read this file and `docs/STATE.md` (current state, owner-pending items, next steps) first, then the `AGENTS.md` in whichever directory you are editing.
 Each directory's file says what lives there, the rules, and where to look next.
 `CLAUDE.md` simply includes this file.
 
@@ -25,7 +25,7 @@ npm run lint        # eslint
 | `src/content/` | **All site content as typed data** | `src/content/AGENTS.md` |
 | `src/lib/` | Site config, helpers, status logic | `src/lib/AGENTS.md` |
 | `public/` | Static assets (images) | `public/AGENTS.md` |
-| `docs/` | Architecture, content guide, design system, deployment, roadmap | `docs/AGENTS.md` |
+| `docs/` | **STATE (read first)**, architecture, content guide, design system, deployment, roadmap | `docs/AGENTS.md` |
 
 ## Non-negotiable rules
 
@@ -38,6 +38,7 @@ npm run lint        # eslint
 7. **Strict TypeScript.** No `any`, no `@ts-ignore`, no disabled lint rules to get a build through.
 8. **Accessibility is a requirement:** semantic landmarks, one `h1` per page, visible focus, `alt` text, `prefers-reduced-motion` respected.
 9. **Keep docs in sync.** If you change structure, a convention or a content schema, update the relevant `AGENTS.md` and `docs/` file in the same change.
+10. **Keep `docs/STATE.md` current.** Update it after every change or owner decision, before ending the turn. It is imported by `CLAUDE.md`, so it survives context compaction. Details: root `CLAUDE.md`.
 
 ## Workflow
 
