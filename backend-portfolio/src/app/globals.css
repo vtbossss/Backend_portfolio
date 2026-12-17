@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Colours are CSS variables so light/dark is a single swap.
+ * Theme follows the OS setting (no JS, no flash). See docs/design-system.md.
+ */
+:root {
+  /* Follows the OS. `data-theme` (set by the theme toggle) overrides it. */
+  color-scheme: light dark;
+  --bg: light-dark(#f6f4ee, #0a0b0e);
+  --surface: light-dark(#fffdf8, #111318);
+  --fg: light-dark(#14130f, #ecebe6);
+  --muted: light-dark(#5a574d, #a0a0a8);
+  --faint: light-dark(#6f6b60, #7d7f89);
+  --border: light-dark(#e3dfd3, #22242b);
+  --border-strong: light-dark(#cbc6b6, #353842);
+  --accent: light-dark(#c2410c, #ff7a3d);
+  --accent-soft: light-dark(#c2410c1a, #ff7a3d1f);
+  --live: light-dark(#15803d, #4ade80);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-live: var(--live);
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-padding-top: 4.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* One purposeful entrance animation, used on the hero only. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Cursor-following highlight on rows. Position is set by components/ui/spotlight.tsx. */
+@media (hover: hover) {
+  .spotlight {
+    background-image: radial-gradient(
+      260px circle at var(--mx, -999px) var(--my, -999px),
+      var(--accent-soft),
+      transparent 70%
+    );
+  }
+}
+
+/* Small "+" registration mark where a section rule meets a page rule. */
+.tick {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+}
+
+.tick::before,
+.tick::after {
+  content: "";
+  position: absolute;
+  background: var(--border-strong);
+}
+
+.tick::before {
+  inset: 5px 0 auto 0;
+  height: 1px;
+}
+
+.tick::after {
+  inset: 0 auto 0 5px;
+  width: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .pulse-dot {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printing /experience should give a clean light page without site chrome. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+}
