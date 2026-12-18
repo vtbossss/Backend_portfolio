@@ -5,6 +5,7 @@ import { NumberedSteps } from "@/components/repplier/numbered-steps";
 import { SupportContact } from "@/components/repplier/support-contact";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
+import { TextLink } from "@/components/ui/text-link";
 import { repplier } from "@/content/repplier";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -24,7 +25,8 @@ export default function RepplierPage() {
           and approves every reply.
         </p>
         <p className="mt-4 text-base">
-          Built and run by Vaibhav Tiwari. Its first business is Mozo Momos in Bhopal, India, which I run. Repplier is
+          Built and run by Vaibhav Tiwari. Its first business is{" "}
+          <TextLink href={repplier.firstBusinessUrl}>Mozo Momos</TextLink> in Bhopal, India, which I run. Repplier is
           an independent product and is not affiliated with, endorsed by, or approved by Google.
         </p>
       </PageHeader>

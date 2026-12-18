@@ -8,6 +8,7 @@ import type { ProductSiteContent } from "./types";
 export const repplier: ProductSiteContent = {
   name: "Repplier",
   supportEmail: "vtbossss@gmail.com",
+  firstBusinessUrl: "https://share.google/8xNHgE19s9NLZ54FI",
   legalUpdatedOn: "2026-12-18",
 
   steps: [

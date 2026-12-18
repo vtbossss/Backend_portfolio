@@ -124,6 +124,8 @@ export interface ProductSiteContent {
   name: string;
   /** Operator-supplied support address. `null` renders a clearly marked placeholder. */
   supportEmail: string | null;
+  /** Public Google link for the first business (shown in the hero so reviewers can see it is real). */
+  firstBusinessUrl: string;
   /** ISO date of the last substantive change to the privacy policy and terms. */
   legalUpdatedOn: string;
   steps: { title: string; body: string }[];

@@ -19,7 +19,7 @@
 Routes: `/`, `/products`, `/products/[slug]`, `/experience`, `/projects`, `/about`, `/now`, 404, error, `/rss.xml`, sitemap, robots, OG image.
 Features: theme toggle (system/light/dark), Cmd+K menu, 12-month ledger, audience strip, copy-email, "Next" page links, print styles.
 Content (`src/content/`): `products.ts` has **Repplier** (status `building`, month 1; AI copilot drafting Google-review replies, first business Mozo Momos, Bhopal); `now.ts` points at it; 7 projects migrated; experience from the brief; `repplier.ts` holds the public Repplier page copy.
-Repplier pages: `/repplier`, `/repplier/privacy`, `/repplier/terms` (for the owner's Google Business Profile API access application). Product page `/products/repplier`.
+Repplier pages: `/repplier`, `/repplier/privacy`, `/repplier/terms` (for the owner's Google Business Profile API access application). Product page `/products/repplier`. Hero links "Mozo Momos" to the owner's Google share link (`firstBusinessUrl`; resolves to a Google page for "Mozo Momos"; owner to confirm it lands on the Maps profile).
 
 ## Decisions (do not relitigate without the owner)
 
