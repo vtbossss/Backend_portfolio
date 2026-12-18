@@ -10,6 +10,7 @@ Next.js App Router. One folder per route; pages are thin: compose components, se
 | `/experience` | `experience/page.tsx` | Target work by theme |
 | `/projects` | `projects/page.tsx` | Personal projects (not products) |
 | `/about`, `/now` | | |
+| `/repplier`, `/repplier/privacy`, `/repplier/terms` | `repplier/` | Public explainer + legal pages for Google API access review. Own `layout.tsx` (sub-nav + legal footer). Content from `content/repplier.ts` |
 | `not-found.tsx`, `error.tsx` | | 404 and error boundary |
 | `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `rss.xml/route.ts` | | Generated at build |
 

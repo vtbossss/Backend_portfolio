@@ -9,6 +9,7 @@ Grouped by feature. One component per file, kebab-case filenames, named exports.
 | `home/` | Sections used only on `/` (incl. `AudienceStrip`) |
 | `products/` | `ProductList`, `ProductRow`, `ProductDetail`, `ProductLedger` |
 | `projects/` | `ProjectCard` |
+| `repplier/` | `LegalPage`, `NumberedSteps`, `BulletList`, `SupportContact` (reusable for other products' explainer pages) |
 | `experience/` | `ThemeBlock`, `KeyFacts`, `ThemeJump` |
 
 Rules:

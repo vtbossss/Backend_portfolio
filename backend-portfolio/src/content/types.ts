@@ -109,3 +109,29 @@ export interface NowData {
   /** Work-side focus, written without confidential detail. */
   atWork: string[];
 }
+
+/** One block of a legal-style page (privacy policy, terms). */
+export interface LegalSection {
+  id: string;
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+  link?: { label: string; href: string };
+}
+
+/** Content for the public explainer pages of a product (`/repplier`, ...). */
+export interface ProductSiteContent {
+  name: string;
+  /** Operator-supplied support address. `null` renders a clearly marked placeholder. */
+  supportEmail: string | null;
+  /** ISO date of the last substantive change to the privacy policy and terms. */
+  legalUpdatedOn: string;
+  steps: { title: string; body: string }[];
+  accessReasons: string[];
+  notDone: string;
+  connect: string[];
+  dataUse: string[];
+  humanControl: string[];
+  privacy: LegalSection[];
+  terms: LegalSection[];
+}

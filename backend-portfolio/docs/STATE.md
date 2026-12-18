@@ -18,7 +18,8 @@
 
 Routes: `/`, `/products`, `/products/[slug]`, `/experience`, `/projects`, `/about`, `/now`, 404, error, `/rss.xml`, sitemap, robots, OG image.
 Features: theme toggle (system/light/dark), Cmd+K menu, 12-month ledger, audience strip, copy-email, "Next" page links, print styles.
-Content (`src/content/`): `products.ts` **empty on purpose**; `now.ts` placeholder; 7 projects migrated; experience from the brief.
+Content (`src/content/`): `products.ts` has **Repplier** (status `building`, month 1; AI copilot drafting Google-review replies, first business Mozo Momos, Bhopal); `now.ts` points at it; 7 projects migrated; experience from the brief; `repplier.ts` holds the public Repplier page copy.
+Repplier pages: `/repplier`, `/repplier/privacy`, `/repplier/terms` (for the owner's Google Business Profile API access application). Product page `/products/repplier`.
 
 ## Decisions (do not relitigate without the owner)
 
@@ -30,9 +31,11 @@ Content (`src/content/`): `products.ts` **empty on purpose**; `now.ts` placehold
 
 ## Waiting on the owner
 
+0. **Repplier pages (blockers before submitting to Google):** (a) provide the support email: `supportEmail` in `src/content/repplier.ts` is `null` and renders a visible dashed placeholder; (b) confirm the 30-day purge is implemented before real Google data is stored; (c) confirm Groq Zero Data Retention (site deliberately does not claim it); (d) verify the Limited Use wording against Google's current policy; (e) confirm "Building" status and the problem/audience wording in `content/products.ts`; (f) optional: real dashboard screenshot. Pages must be live on production (`main`) before pasting URLs into Google's form: preview URLs are behind Vercel auth and unsuitable.
+
 1. Vercel preset → Next.js (owner says **done**). First preview build of `redesign` (commit `87b2db0`) **failed in 2s: project Node.js Version is `20.x`, discontinued.** Owner must set Settings → Build and Deployment → Node.js Version → **26.x**, then Redeploy that deployment. Preview URL pattern: `backend-portfolio-git-redesign-vaibhavs-projects-9b222d7e.vercel.app`. Awaiting the result of the rebuild.
 2. Enable Analytics in the Vercel dashboard (Project → Analytics → Enable).
-3. Review the preview URL on desktop + phone.
+3. Review the preview URL on desktop + phone. (Preview deployments may require Vercel login; Google reviewers need the production URL.)
 4. Review wording: `content/experience.ts` (5× claim, generic tool paraphrases), About copy (draft), `now.learning` (empty).
 
 ## Next steps (in order)
@@ -40,7 +43,8 @@ Content (`src/content/`): `products.ts` **empty on purpose**; `now.ts` placehold
 1. Review the Vercel preview of `redesign` → fix anything (Claude cannot see Vercel; owner reports build result/URL).
 2. Merge to `main` only on owner approval (that is the production deploy).
 3. When the first product is chosen: add it per `content-guide.md`, set `now.currentProductSlug`.
-4. Later, only with real content: `/writing` (MDX), build-in-public timeline, `/uses`.
+4. Once Repplier blockers (item 0) are resolved and the owner approves: merge `redesign` → `main` so `vtbossss.com/repplier` and `/repplier/privacy` are public, then paste into Google's form / OAuth consent screen.
+5. Later, only with real content: `/writing` (MDX), build-in-public timeline, `/uses`.
 
 ## Known gaps
 

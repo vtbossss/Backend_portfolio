@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Product } from "@/content/types";
 import { formatDate, formatMonth } from "@/lib/format";
+import { isExternalUrl } from "@/lib/url";
 import { LinkButton } from "@/components/ui/link-button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { TagList } from "@/components/ui/tag-list";
@@ -16,12 +17,18 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 
 /** Body of `/products/[slug]`. Every optional field renders only when present. */
 export function ProductDetail({ product }: { product: Product }) {
+  // Before a product is usable, its link is an explainer page, not "the product".
+  const isPublic = product.status === "beta" || product.status === "launched";
   return (
     <div className="space-y-12">
       <div className="flex flex-wrap items-center gap-3">
         <StatusBadge status={product.status} />
         {product.launchDate && <span className="font-mono text-xs text-faint">Launched {formatMonth(product.launchDate)}</span>}
-        {product.url && <LinkButton href={product.url} external>Visit product</LinkButton>}
+        {product.url && (
+          <LinkButton href={product.url} external={isExternalUrl(product.url)}>
+            {isPublic ? "Visit product" : "Learn more"}
+          </LinkButton>
+        )}
         {product.repoUrl && <LinkButton href={product.repoUrl} variant="secondary" external>Source</LinkButton>}
       </div>
 

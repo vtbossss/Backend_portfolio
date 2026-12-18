@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { isExternalUrl } from "@/lib/url";
 
 interface TextLinkProps {
   href: string;
@@ -12,8 +13,7 @@ const style = "underline decoration-border-strong underline-offset-4 transition-
 
 /** Inline link. Internal paths use next/link; absolute URLs open in a new tab. */
 export function TextLink({ href, children, className }: TextLinkProps) {
-  const isExternal = /^(https?:)?\/\//.test(href);
-  if (isExternal) {
+  if (isExternalUrl(href)) {
     return (
       <a href={href} className={cn(style, className)} target="_blank" rel="noopener noreferrer">
         {children}

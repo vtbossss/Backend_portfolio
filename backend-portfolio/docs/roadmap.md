@@ -23,6 +23,10 @@ Analytics: `@vercel/analytics` added (Vercel Analytics chosen over Plausible: co
 
 Verified in real Chrome (Playwright + axe-core, run from outside the repo, production build): 0 axe violations (wcag2a/aa, 2.1aa, best-practice) on 6 pages + 404, light and dark, desktop (1280) and mobile (390); 0 console errors; no horizontal overflow; 7 internal link targets OK; Cmd+K search/navigate/Esc; theme persistence across reload; copy-email incl. clipboard contents; print hides header and forces light; mobile menu open/close. Found and fixed: heading order on `/projects`, undersized tap targets, command search missing "experience".
 
+## Pass 4: Repplier (done, unpublished)
+
+Added `/repplier`, `/repplier/privacy`, `/repplier/terms` from the owner's brief (facts used verbatim, nothing added about customers/approval/metrics), and Repplier as product #1 (`building`, M01, current product). `/products/repplier` shows a "Learn more" button to `/repplier`. Verified: build passes (17 static pages), axe 0 violations (light/dark, desktop/mobile), 11 internal link targets OK, no new console errors (only the expected local 404 for the Vercel Analytics script). Not claimed on the site: Groq Zero Data Retention (owner must confirm it first).
+
 ## Needs the owner
 
 - [ ] **Sign-off on experience wording** (`content/experience.ts`). Included from the brief: "~5×" async logging gain; "CI/CD workflows for ML platform tooling" and "Streamlit-based CLI" are generic paraphrases of the named internal tools.

@@ -46,6 +46,10 @@ screenshots: [{ src: "/images/products/reviewpilot/home.png", alt: "Dashboard", 
 Only verified numbers, always dated:
 `traction: [{ label: "Paying customers", value: "3", verifiedOn: "2026-03-01" }]`.
 
+## Product explainer pages (Repplier pattern)
+
+A product that needs public explainer/legal pages (e.g. for an API-access review) gets routes under `src/app/<slug>/` and its copy in `src/content/<slug>.ts`, typed as `ProductSiteContent`. Reuse `components/repplier/*` (`LegalPage`, `NumberedSteps`, `BulletList`, `SupportContact`). Set the product's `url` to the path (`/repplier`); the product page then shows "Learn more" until the status is `beta` or `launched`, when it becomes "Visit product". Add the new paths to `app/sitemap.ts`.
+
 ## RSS
 
 `/rss.xml` is generated from each product's `launchDate` and `changelog`. Nothing to maintain; it is empty until products exist.
