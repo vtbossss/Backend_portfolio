@@ -10,7 +10,7 @@
 
 - **Project:** vtbossss.com, Vaibhav Tiwari's engineering portfolio and 12-month product studio. Brief: `/plan.md`.
 - **Stack:** Next.js 16 (App Router) · TypeScript strict · Tailwind 4 · static output · Vercel. Analytics via `@vercel/analytics`.
-- **Git:** owner approved merging `redesign` → `main` (production) on 2026-12-18; see "Waiting on the owner" for push status. Branch `redesign` was **pushed to origin** by the owner (tracks `origin/redesign`; commits `fe6404a` redesign, `f92e58c` analytics, `87b2db0` state docs; later local commits may be unpushed). `main` is production (auto-deploys on push): untouched. `wip/3d-hero` (local only) holds the parked 3D hero. Push needed credentials fix: owner pushed manually; Claude has no working GitHub auth (no `gh`).
+- **Git:** `main` = `redesign` + a merge of the old remote README edit (`08381be`), **pushed to origin on 2026-12-18 → production deploy triggered on Vercel**. `redesign` also on origin. Auth for pushes now works from Claude's shell (an earlier failure was a stale credential). `wip/3d-hero` (local only) holds the parked 3D hero. Later local commits (this STATE edit) may be unpushed.
 - **Dev server:** `npm run dev` in `backend-portfolio/` → http://localhost:3000 (may be running from a previous turn; check before starting another).
 - **Health:** `npm run check` (typecheck + lint + build) passes. Axe a11y: 0 violations on all pages, light/dark, desktop/mobile.
 
@@ -32,17 +32,17 @@ Repplier pages: `/repplier`, `/repplier/privacy`, `/repplier/terms` (for the own
 ## Waiting on the owner
 
 0. **Repplier pages: all owner confirmations received (2026-12-18):** support email `vtbossss@gmail.com`; 30-day purge implemented; Groq Zero Data Retention on (now stated on the pages); Limited Use wording verified; "Building" status and product wording approved. Do not remove these claims from `content/repplier.ts` unless the underlying facts change. Optional: real dashboard screenshot.
-1. Vercel preset → Next.js (owner says **done**). First preview build of `redesign` (commit `87b2db0`) **failed in 2s: project Node.js Version is `20.x`, discontinued.** Owner must set Settings → Build and Deployment → Node.js Version → **26.x**, then Redeploy that deployment. Preview URL pattern: `backend-portfolio-git-redesign-vaibhavs-projects-9b222d7e.vercel.app`. Awaiting the result of the rebuild.
+1. **Verify the production deploy** (Vercel → Deployments, branch `main`, commit `08381be`). Project Node.js Version must be 26.x (earlier preview failed on discontinued 20.x). If the build fails, the previous production deployment stays live; paste the log. Then check `https://vtbossss.com/repplier`, `/repplier/privacy`, `/repplier/terms` load over HTTPS.
 2. Enable Analytics in the Vercel dashboard (Project → Analytics → Enable).
 3. Review the preview URL on desktop + phone. (Preview deployments may require Vercel login; Google reviewers need the production URL.)
 4. Review wording: `content/experience.ts` (5× claim, generic tool paraphrases), About copy (draft), `now.learning` (empty).
 
 ## Next steps (in order)
 
-1. Review the Vercel preview of `redesign` → fix anything (Claude cannot see Vercel; owner reports build result/URL).
+1. Owner reports the production build result (Claude cannot see Vercel). Fix anything found.
 2. Merge to `main` only on owner approval (that is the production deploy).
 3. When the first product is chosen: add it per `content-guide.md`, set `now.currentProductSlug`.
-4. Once Repplier blockers (item 0) are resolved and the owner approves: merge `redesign` → `main` so `vtbossss.com/repplier` and `/repplier/privacy` are public, then paste into Google's form / OAuth consent screen.
+4. Once production serves the Repplier pages: owner pastes `https://vtbossss.com/repplier` into Google's Website field and `https://vtbossss.com/repplier/privacy` into the OAuth consent screen (privacy policy link). Owner should also have the domain verified in Google Search Console if Google asks.
 5. Later, only with real content: `/writing` (MDX), build-in-public timeline, `/uses`.
 
 ## Known gaps
