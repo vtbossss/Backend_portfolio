@@ -27,9 +27,19 @@ export const repplier: ProductSiteContent = {
   ],
 
   accessReasons: [
-    "List the locations in the connected Google account, so the owner can choose one.",
-    "Read the reviews for the chosen location.",
-    "Post a reply that the owner has approved.",
+    "Account Management API and Business Information API: list the account and its location, so the owner can choose which location Repplier uses.",
+    "Business Profile Reviews API: read the reviews for that location, and post a reply that the owner has approved.",
+  ],
+
+  scopeToday: [
+    "Repplier accesses one Google Business Profile: Mozo Momos, a restaurant in Bhopal, India. I own and manage that profile.",
+    "No other business uses Repplier.",
+    "I review and approve every reply myself before it is posted.",
+  ],
+  scopeLater: [
+    "I may offer Repplier to other small businesses in the future.",
+    "Each owner would connect their own Google account through OAuth and give permission themselves.",
+    "I would apply for any additional access Google requires before doing that.",
   ],
   notDone: "Repplier does not edit the business listing, change business information, or delete anything.",
 
@@ -57,6 +67,8 @@ export const repplier: ProductSiteContent = {
       title: "Who runs Repplier",
       paragraphs: [
         "Repplier is an independent product built and operated by Vaibhav Tiwari. It is not affiliated with, endorsed by, or approved by Google.",
+        "Today Repplier accesses a single Google Business Profile, Mozo Momos in Bhopal, India, which the operator owns and manages. No other business uses it.",
+        "If Repplier is offered to other businesses later, each owner will connect their own Google account through OAuth and give permission themselves, and any additional access Google requires will be applied for first.",
       ],
     },
     {
@@ -125,7 +137,7 @@ export const repplier: ProductSiteContent = {
       id: "service",
       title: "The service",
       paragraphs: [
-        "Repplier helps a business draft replies to its Google reviews using AI. It is currently used by a single business and is not yet open to the public.",
+        "Repplier helps a business draft replies to its Google reviews using AI. Today it accesses a single Google Business Profile, which the operator owns and manages. No other business uses it and it is not open to the public.",
       ],
     },
     {

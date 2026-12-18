@@ -14,7 +14,7 @@ export const products: Product[] = [
     problem:
       "Small businesses get Google reviews that deserve a reply, and writing each one takes time. Repplier drafts them so the owner only reviews and approves.",
     audience:
-      "Small businesses that reply to their own Google reviews. The first business is Mozo Momos in Bhopal, India, which I run.",
+      "Today, one business: Mozo Momos, a restaurant in Bhopal, India, whose Google Business Profile I own and manage. Later, possibly other small businesses that reply to their own reviews.",
     status: "building",
     month: 1,
     // Explainer pages for Google's API access review; the product itself is not public yet.

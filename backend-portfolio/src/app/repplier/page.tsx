@@ -19,15 +19,16 @@ export const metadata: Metadata = pageMetadata({
 export default function RepplierPage() {
   return (
     <>
-      <PageHeader eyebrow="Repplier" title="Draft replies to your Google reviews. Approve each one before it posts.">
+      <PageHeader eyebrow="Repplier" title="Draft replies to Google reviews. Approve each one before it posts.">
         <p>
           Repplier is an AI copilot that helps a small business draft replies to its Google reviews. A person reviews
           and approves every reply.
         </p>
         <p className="mt-4 text-base">
-          Built and run by Vaibhav Tiwari. Its first business is{" "}
-          <TextLink href={repplier.firstBusinessUrl}>Mozo Momos</TextLink> in Bhopal, India, which I run. Repplier is
-          an independent product and is not affiliated with, endorsed by, or approved by Google.
+          Built and run by Vaibhav Tiwari. Today it is used for one business:{" "}
+          <TextLink href={repplier.firstBusinessUrl}>Mozo Momos</TextLink>, a restaurant in Bhopal, India, whose Google
+          Business Profile I own and manage. Repplier is an independent product and is not affiliated with, endorsed
+          by, or approved by Google.
         </p>
       </PageHeader>
 
@@ -36,27 +37,33 @@ export default function RepplierPage() {
       </Section>
 
       <Section id="access" index="02" eyebrow="Google access" title="Why Repplier needs Google Business Profile API access">
-        <p className="mb-4 max-w-2xl text-muted">Repplier asks for access to the Google Business Profile APIs to:</p>
+        <p className="mb-4 max-w-2xl text-muted">Repplier asks for access to three Google Business Profile APIs:</p>
         <BulletList items={repplier.accessReasons} />
         <p className="mt-6 max-w-2xl">{repplier.notDone}</p>
       </Section>
 
-      <Section id="connect" index="03" eyebrow="Connecting" title="How you connect">
+      <Section id="scope" index="03" eyebrow="Who uses it" title="One business today">
+        <BulletList items={repplier.scopeToday} />
+        <h3 className="mb-3 mt-8 font-medium">If this changes</h3>
+        <BulletList items={repplier.scopeLater} />
+      </Section>
+
+      <Section id="connect" index="04" eyebrow="Connecting" title="How the connection works">
         <BulletList items={repplier.connect} />
       </Section>
 
-      <Section id="data" index="04" eyebrow="Your data" title="How review data is used">
+      <Section id="data" index="05" eyebrow="Your data" title="How review data is used">
         <BulletList items={repplier.dataUse} />
         <p className="mt-6 text-sm">
           Full details are in the <Link href="/repplier/privacy" className="underline underline-offset-4">Privacy Policy</Link>.
         </p>
       </Section>
 
-      <Section id="control" index="05" eyebrow="Human in control" title="A person approves every reply">
+      <Section id="control" index="06" eyebrow="Human in control" title="A person approves every reply">
         <BulletList items={repplier.humanControl} />
       </Section>
 
-      <Section id="contact" index="06" eyebrow="Contact" title="Support">
+      <Section id="contact" index="07" eyebrow="Contact" title="Support">
         <p className="mb-3 text-muted">Questions, or requests to disconnect or delete your data:</p>
         <SupportContact />
       </Section>

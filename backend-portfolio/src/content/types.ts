@@ -130,6 +130,10 @@ export interface ProductSiteContent {
   legalUpdatedOn: string;
   steps: { title: string; body: string }[];
   accessReasons: string[];
+  /** Who can use the product right now. */
+  scopeToday: string[];
+  /** What would change before anyone else could use it. */
+  scopeLater: string[];
   notDone: string;
   connect: string[];
   dataUse: string[];
