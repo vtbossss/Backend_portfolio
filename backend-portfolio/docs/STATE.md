@@ -10,7 +10,7 @@
 
 - **Project:** vtbossss.com, Vaibhav Tiwari's engineering portfolio and 12-month product studio. Brief: `/plan.md`.
 - **Stack:** Next.js 16 (App Router) · TypeScript strict · Tailwind 4 · static output · Vercel. Analytics via `@vercel/analytics`.
-- **Git:** `main` = `redesign` + a merge of the old remote README edit (`08381be`), **pushed to origin on 2026-12-18 → production deploy triggered on Vercel**. `redesign` also on origin. Auth for pushes now works from Claude's shell (an earlier failure was a stale credential). `wip/3d-hero` (local only) holds the parked 3D hero. Later local commits (this STATE edit) may be unpushed.
+- **Git:** `main` = `redesign` + a merge of the old remote README edit (`08381be`), **pushed to origin on 2026-12-18 → production deploy triggered on Vercel** (further push `4a80d53` added the Mozo Momos link). `redesign` also on origin. Auth for pushes now works from Claude's shell (an earlier failure was a stale credential). `wip/3d-hero` (local only) holds the parked 3D hero. Any commit after `4a80d53` may be unpushed.
 - **Dev server:** `npm run dev` in `backend-portfolio/` → http://localhost:3000 (may be running from a previous turn; check before starting another).
 - **Health:** `npm run check` (typecheck + lint + build) passes. Axe a11y: 0 violations on all pages, light/dark, desktop/mobile.
 
