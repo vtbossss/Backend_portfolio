@@ -10,7 +10,7 @@
 
 - **Project:** vtbossss.com, Vaibhav Tiwari's engineering portfolio and 12-month product studio. Brief: `/plan.md`.
 - **Stack:** Next.js 16 (App Router) · TypeScript strict · Tailwind 4 · static output · Vercel. Analytics via `@vercel/analytics`.
-- **Git:** branch `redesign` **pushed to origin** by the owner (tracks `origin/redesign`; commits `fe6404a` redesign, `f92e58c` analytics, `87b2db0` state docs; later local commits may be unpushed). `main` is production (auto-deploys on push): untouched. `wip/3d-hero` (local only) holds the parked 3D hero. Push needed credentials fix: owner pushed manually; Claude has no working GitHub auth (no `gh`).
+- **Git:** owner approved merging `redesign` → `main` (production) on 2026-12-18; see "Waiting on the owner" for push status. Branch `redesign` was **pushed to origin** by the owner (tracks `origin/redesign`; commits `fe6404a` redesign, `f92e58c` analytics, `87b2db0` state docs; later local commits may be unpushed). `main` is production (auto-deploys on push): untouched. `wip/3d-hero` (local only) holds the parked 3D hero. Push needed credentials fix: owner pushed manually; Claude has no working GitHub auth (no `gh`).
 - **Dev server:** `npm run dev` in `backend-portfolio/` → http://localhost:3000 (may be running from a previous turn; check before starting another).
 - **Health:** `npm run check` (typecheck + lint + build) passes. Axe a11y: 0 violations on all pages, light/dark, desktop/mobile.
 
@@ -31,8 +31,7 @@ Repplier pages: `/repplier`, `/repplier/privacy`, `/repplier/terms` (for the own
 
 ## Waiting on the owner
 
-0. **Repplier pages (blockers before submitting to Google):** (a) ~~support email~~ DONE: `vtbossss@gmail.com` set in `src/content/repplier.ts` (public on the Repplier pages, by the owner's choice); (b) confirm the 30-day purge is implemented before real Google data is stored; (c) confirm Groq Zero Data Retention (site deliberately does not claim it); (d) verify the Limited Use wording against Google's current policy; (e) confirm "Building" status and the problem/audience wording in `content/products.ts`; (f) optional: real dashboard screenshot. Pages must be live on production (`main`) before pasting URLs into Google's form: preview URLs are behind Vercel auth and unsuitable.
-
+0. **Repplier pages: all owner confirmations received (2026-12-18):** support email `vtbossss@gmail.com`; 30-day purge implemented; Groq Zero Data Retention on (now stated on the pages); Limited Use wording verified; "Building" status and product wording approved. Do not remove these claims from `content/repplier.ts` unless the underlying facts change. Optional: real dashboard screenshot.
 1. Vercel preset → Next.js (owner says **done**). First preview build of `redesign` (commit `87b2db0`) **failed in 2s: project Node.js Version is `20.x`, discontinued.** Owner must set Settings → Build and Deployment → Node.js Version → **26.x**, then Redeploy that deployment. Preview URL pattern: `backend-portfolio-git-redesign-vaibhavs-projects-9b222d7e.vercel.app`. Awaiting the result of the rebuild.
 2. Enable Analytics in the Vercel dashboard (Project → Analytics → Enable).
 3. Review the preview URL on desktop + phone. (Preview deployments may require Vercel login; Google reviewers need the production URL.)

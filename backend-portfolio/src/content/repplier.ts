@@ -4,11 +4,6 @@ import type { ProductSiteContent } from "./types";
  * Public pages for Repplier, linked from Google's API access form and OAuth consent screen.
  * Every statement here must match the product's real behaviour. Source: the owner's brief.
  * Do not add claims about customers, certification, Google approval or numbers.
- *
- * OWNER CHECKLIST before the Google submission (also in docs/STATE.md):
- *  - confirm the 30-day purge is implemented before real Google data is stored
- *  - confirm the AI provider's Zero Data Retention setting (deliberately not claimed here)
- *  - verify the Limited Use wording in `privacy` against Google's current policy
  */
 export const repplier: ProductSiteContent = {
   name: "Repplier",
@@ -45,7 +40,7 @@ export const repplier: ProductSiteContent = {
 
   dataUse: [
     "Reviews are used only to show them in the dashboard and to draft replies.",
-    "Review text is sent to an AI provider (Groq) only to generate the draft reply.",
+    "Review text is sent to an AI provider (Groq) only to generate the draft reply. Zero Data Retention is enabled on Repplier's account with that provider.",
     "Google data is not sold, not shared with third parties for advertising, and not used to train AI models.",
     "Google review data is stored for at most 30 days. Connection tokens are stored encrypted.",
   ],
@@ -89,7 +84,7 @@ export const repplier: ProductSiteContent = {
       id: "sharing",
       title: "Who receives the data",
       paragraphs: [
-        "Review text is sent to an AI provider, Groq, only to generate the draft reply.",
+        "Review text is sent to an AI provider, Groq, only to generate the draft reply. Zero Data Retention is enabled on Repplier's account with that provider.",
         "Google user data is not sold, is not shared with third parties for advertising, and is not used to train AI models.",
       ],
     },
