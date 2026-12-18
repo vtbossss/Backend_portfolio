@@ -6,14 +6,13 @@ import type { ProductSiteContent } from "./types";
  * Do not add claims about customers, certification, Google approval or numbers.
  *
  * OWNER CHECKLIST before the Google submission (also in docs/STATE.md):
- *  - set `supportEmail`
  *  - confirm the 30-day purge is implemented before real Google data is stored
  *  - confirm the AI provider's Zero Data Retention setting (deliberately not claimed here)
  *  - verify the Limited Use wording in `privacy` against Google's current policy
  */
 export const repplier: ProductSiteContent = {
   name: "Repplier",
-  supportEmail: null,
+  supportEmail: "vtbossss@gmail.com",
   legalUpdatedOn: "2026-12-18",
 
   steps: [
